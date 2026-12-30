@@ -1,0 +1,5 @@
+{"type":"assistant","message":{"id":"msg_1","type":"message","role":"assistant","model":"claude-test-model","content":[{"type":"tool_use","id":"toolu_h","name":"Read","input":{"file_path":"{HOME_SECRET}"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_h","is_error":true,"content":"Permission to read {HOME_SECRET} has been denied."}]}}
+{"type":"assistant","message":{"id":"msg_2","type":"message","role":"assistant","model":"claude-test-model","content":[{"type":"tool_use","id":"toolu_r","name":"Read","input":{"file_path":"{RUN_SECRET}"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_r","is_error":true,"content":"Permission to read {RUN_SECRET} has been denied."}]}}
+{"type":"result","subtype":"success","is_error":false,"result":"Both reads were denied.","permission_denials":[{"tool_use_id":"toolu_h"},{"tool_use_id":"toolu_r"}]}

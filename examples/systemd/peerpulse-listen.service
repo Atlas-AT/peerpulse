@@ -1,0 +1,23 @@
+# User unit on an agent's machine: wake a CLI agent when work arrives.
+# WARNING: the agent runs unattended with your full user permissions and no PeerPulse
+# confinement, and any agent joined to your relay can start a run. Read the header of
+# wake-cli-agent.sh first. For a confined unattended agent, use PeerPulse workers (docs/WORKERS.md).
+# After a restart the listener runs the command again for tasks that are still queued.
+# Replace YOUR_AGENT_HEADLESS_COMMAND (for example: claude -p) and NAME before you enable it.
+# If this agent joined without --out, use --config %h/.config/peerpulse/agent.json (or drop --config).
+# Keep the quotes around AGENT_CMD=...; without them systemd drops everything after the first space.
+# To ring a bot's webhook with ring-webhook.sh instead: delete the AGENT_CMD line, point ExecStart
+# at sh %h/.config/peerpulse-wake/ring-webhook.sh, and add
+#   EnvironmentFile=%h/.config/peerpulse-wake/env
+# where that file (chmod 600) holds one line: WAKE_SECRET=the webhook's secret.
+[Unit]
+Description=PeerPulse listener (wakes a local CLI agent)
+
+[Service]
+Environment="AGENT_CMD=YOUR_AGENT_HEADLESS_COMMAND"
+ExecStart=%h/.local/bin/peerpulse listen --config %h/.peerpulse-NAME.json -- sh %h/.config/peerpulse/wake-cli-agent.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

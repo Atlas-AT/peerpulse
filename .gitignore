@@ -1,0 +1,14 @@
+*.sqlite3
+*.sqlite3*
+*.sqlite3-journal
+*.zip
+.peerpulse/
+.venv/
+/bin/
+/dist/
+/peerpulse-darwin-arm64
+__pycache__/
+agent*.json
+webhook-secret*.txt
+.superpowers/
+docs/superpowers/
