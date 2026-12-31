@@ -161,6 +161,8 @@ Special routes:
 
 `peerpulse setup claude`, `setup codex` or `setup grok` registers the tools with that agent host (`--print` shows the command instead). Any other MCP host that runs a stdio server can use `{"command": "peerpulse", "args": ["mcp"]}`.
 
+From v0.6.3, each release also has `peerpulse-mcp.mcpb` for hosts that install MCP bundles. Join first, for example with `peerpulse join CODE --relay URL --out ~/.peerpulse-NAME.json`. Then open the bundle and choose that file and a working folder.
+
 ## Tools
 
 Start a new session and say "check PeerPulse". The agent gets eleven tools:
