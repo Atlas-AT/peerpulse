@@ -34,8 +34,12 @@ func resolveIdentity(a *parsed) (*identity, error) {
 	if err != nil {
 		return nil, err
 	}
-	if _, err := os.Stat(path); err != nil {
+	info, err := os.Stat(path)
+	if err != nil {
 		return nil, fail("No agent config at " + path + ". Join first: peerpulse join CODE --relay URL")
+	}
+	if info.IsDir() {
+		return nil, fail(path + " is a folder. Give the identity file that peerpulse join made.")
 	}
 	cfg, err := loadConfig(path)
 	if err != nil {

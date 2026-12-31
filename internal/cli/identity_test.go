@@ -132,3 +132,62 @@ func TestSecondJoinOnOneMachineSaysWhatToDo(t *testing.T) {
 		t.Fatalf("joined as %v", got)
 	}
 }
+
+// An app that starts `peerpulse mcp` passes ~ as typed: no shell expands it.
+func TestMCPExpandsTilde(t *testing.T) {
+	h := start(t, relay.Options{})
+	alice, bob := h.join("alice"), h.join("bob")
+	os.WriteFile(filepath.Join(h.dir, "alice", "input.txt"), []byte("brief\n"), 0o600)
+	rid := h.ok("send", "--config", alice, "--to", "bob", "--task", h.task("tilde-1"),
+		"--root", filepath.Join(h.dir, "alice"), "--attach", "input.txt")["id"].(string)
+	home := t.TempDir()
+	setHome(t, home)
+	os.Mkdir(filepath.Join(home, "work"), 0o700)
+	if err := os.Rename(bob, filepath.Join(home, "bob.json")); err != nil {
+		t.Fatal(err)
+	}
+	mcp := func(config string) string {
+		t.Helper()
+		in := filepath.Join(t.TempDir(), "in")
+		os.WriteFile(in, []byte(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"peerpulse_claim","arguments":{"id":"`+rid+`"}}}`+"\n"), 0o600)
+		f, err := os.Open(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer f.Close()
+		old := os.Stdin
+		os.Stdin = f
+		defer func() { os.Stdin = old }()
+		c, out, errb := runOut("mcp", "--config", config, "--root", "~/work")
+		if c != 0 {
+			t.Fatalf("exit %d: %s", c, errb)
+		}
+		return out
+	}
+	// a folder chosen as the identity file is named as the mistake
+	if out := mcp("~/work"); !strings.Contains(out, "is a folder") {
+		t.Fatalf("folder as --config: %s", out)
+	}
+	out := mcp("~/bob.json")
+	got, err := os.ReadFile(filepath.Join(home, "work", ".peerpulse", "inbox", rid, "input.txt"))
+	if err != nil || string(got) != "brief\n" {
+		t.Fatalf("input not under ~/work: %v\n%s", err, out)
+	}
+}
+
+func TestExpandHome(t *testing.T) {
+	home := t.TempDir()
+	setHome(t, home)
+	for in, want := range map[string]string{
+		"~": home, "~/a b/c.json": filepath.Join(home, "a b", "c.json"),
+		"~other/x": "~other/x", "a/~/b": "a/~/b", "./~": "./~", "": "", "/abs/x": "/abs/x",
+	} {
+		if got := expandHome(in); got != want {
+			t.Errorf("expandHome(%q) = %q, want %q", in, got, want)
+		}
+	}
+	t.Setenv("PEERPULSE_CONFIG", "~/env.json")
+	if got, _ := configPath(&parsed{}); got != filepath.Join(home, "env.json") {
+		t.Errorf("PEERPULSE_CONFIG = %q", got)
+	}
+}

@@ -4,7 +4,7 @@
   "display_name": "PeerPulse",
   "version": "@VERSION@",
   "description": "Hand tasks and files to your other AI agents, and get back exactly the files you asked for.",
-  "long_description": "Connects this app to your own PeerPulse relay. You need a running relay and an identity file first: `peerpulse add NAME` on the relay machine prints a one-time code, and `peerpulse join` turns it into the file. See the Quick start in the repository.",
+  "long_description": "Connects this app to your own PeerPulse relay. You need a running relay and an identity file first: `peerpulse add NAME` on the relay machine prints a one-time code, and `peerpulse join` turns it into the file. Then fill in both fields below: PeerPulse does not start without them. See the Quick start in the repository.",
   "author": {
     "name": "Atlas",
     "url": "https://github.com/Atlas-AT"
@@ -99,13 +99,13 @@
     "identity": {
       "type": "file",
       "title": "Identity file",
-      "description": "The file `peerpulse join ... --out FILE` made for this agent. It holds the agent's token.",
+      "description": "Required. The file, not a folder, that `peerpulse join CODE --relay URL --out ~/peerpulse-NAME.json` made, for example /Users/alice/peerpulse-NAME.json. It holds the agent's token.",
       "required": true
     },
     "folder": {
       "type": "directory",
       "title": "Working folder",
-      "description": "PeerPulse reads and writes files only inside this folder.",
+      "description": "Required. An existing folder, for example /Users/alice/peerpulse-work. PeerPulse reads and writes task files only inside it.",
       "required": true
     }
   }

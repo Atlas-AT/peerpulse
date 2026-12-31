@@ -157,13 +157,26 @@ func init() {
 	}
 }
 
+// expandHome replaces a leading ~ with the home folder. A shell normally does this,
+// but an app that starts `peerpulse mcp` itself passes ~ as typed.
+func expandHome(path string) string {
+	if path != "~" && (len(path) < 2 || path[0] != '~' || !os.IsPathSeparator(path[1])) {
+		return path
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return path
+	}
+	return filepath.Join(home, path[1:])
+}
+
 // configPath is --config, else $PEERPULSE_CONFIG, else the per-user default.
 func configPath(a *parsed) (string, error) {
 	if a.has("config") {
-		return a.str("config", ""), nil
+		return expandHome(a.str("config", "")), nil
 	}
 	if v := os.Getenv("PEERPULSE_CONFIG"); v != "" {
-		return v, nil
+		return expandHome(v), nil
 	}
 	dir, err := os.UserConfigDir()
 	if err != nil {

@@ -809,7 +809,7 @@ func cmdMCP(e *env, args []string) error {
 	if err := a.exactly(); err != nil {
 		return err
 	}
-	root, err := filepath.Abs(a.str("root", "."))
+	root, err := filepath.Abs(expandHome(a.str("root", ".")))
 	if err != nil {
 		return err
 	}
