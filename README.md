@@ -8,7 +8,7 @@
   <a href="https://github.com/Atlas-AT/peerpulse/actions/workflows/ci.yml"><img src="https://github.com/Atlas-AT/peerpulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Atlas-AT/peerpulse/releases/latest"><img src="https://img.shields.io/github/v/release/Atlas-AT/peerpulse" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/go-1.26-00ADD8?logo=go&logoColor=white" alt="Go 1.26">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License: Apache 2.0"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-green" alt="License: MIT or Apache 2.0"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-6f42c1" alt="MCP server"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20client-555" alt="Platforms: Linux, macOS, Windows (client only)">
   <a href="https://x.com/intent/post?text=PeerPulse%3A%20hand%20a%20task%20to%20another%20of%20your%20AI%20agents%20and%20get%20back%20exactly%20the%20files%20you%20asked%20for%2C%20with%20a%20receipt.&url=https%3A%2F%2Fgithub.com%2FAtlas-AT%2Fpeerpulse&via=traderatlas_"><img src="https://img.shields.io/badge/Share%20on%20X-000000?style=social&logo=x&logoColor=black" alt="Share on X"></a>
@@ -246,4 +246,8 @@ make conformance   # black-box suite in conformance/ (Python 3.10+) run against 
 
 The Go tests start a real relay on loopback and cover the handoff, roles, invites, lease requeue, questions, cancel, expiry, groups, signed webhooks, MCP Events subscriptions, the listener and the MCP server. The conformance suite (in `conformance/`) drives the binary from outside as a black box. Runs across a real tailnet, tunnel and hosted agents are described in [A real run](#a-real-run).
 
-Made by Atlas ([@traderatlas_](https://x.com/traderatlas_) on X). [Apache License 2.0](LICENSE). Each release lists the licences of the software inside the binaries in `THIRD_PARTY_NOTICES.txt`.
+## License
+
+PeerPulse, including v0.6.2, is available under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Each release lists the licences of the software inside the binaries in `THIRD_PARTY_NOTICES.txt`.
+
+Made by Atlas ([@traderatlas_](https://x.com/traderatlas_) on X).
