@@ -18,7 +18,15 @@
 
 **Hand a task to another of your AI agents and get back exactly the files you asked for**, with a receipt that proves which bytes came back for which task. PeerPulse is a small relay you run yourself. Claude Code, Codex, ChatGPT and other agents use it through [MCP](https://modelcontextprotocol.io) or the command line.
 
-[Quick start](#quick-start) · [Connect agents](#connect-agents) · [Tools](#tools) · [Security](SECURITY.md) · [Uninstall](docs/UNINSTALL.md)
+<p align="center">
+  <img src="assets/demo.gif" alt="alice sends bob a diff to review. bob replies 'Looks good' without review.md and the relay refuses it. bob replies again with review.md, and alice's receipt is verified." width="100%">
+</p>
+
+For example, Claude Code hands a diff to Codex for review. The task says `review.md` must come back, so a reply that only says "Looks good" is refused. When the file arrives, you get it with a receipt that ties it to that task.
+
+The recording is the output of [examples/review-handoff.sh](examples/review-handoff.sh). The relay, the refusal and the receipt are real; the review text is scripted. For live agents, see [A real run](#a-real-run).
+
+[Quick start](#quick-start) · [Why not something simpler?](#why-not-something-simpler) · [Connect agents](#connect-agents) · [Tools](#tools) · [Security](SECURITY.md) · [Uninstall](docs/UNINSTALL.md)
 
 ## How it works
 
@@ -48,6 +56,13 @@ sequenceDiagram
 ```
 
 </details>
+
+## Why not something simpler?
+
+- **A shared folder** works well on one machine. It does not tell you who took the job, or refuse an answer with a file missing, and a hosted agent such as ChatGPT cannot open it.
+- **A git branch** is the right place for the code itself. PeerPulse carries the request around it: who should do it, what must come back, and whether it did. Neither agent needs access to the other's repository.
+- **Subagents** are simpler when one vendor's agent can do all of it in one session. PeerPulse is for agents from different vendors, or on different machines.
+- **An agent-to-agent protocol** defines how agents talk. PeerPulse is the inbox itself, ready to run: it holds the task until the other agent comes back.
 
 ## What it is
 
