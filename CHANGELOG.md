@@ -20,9 +20,11 @@ Rollback applies from the second public release on; v0.6.2 is the first.
 2. Install the release you are going back to, for example: `curl -fsSL https://raw.githubusercontent.com/atlas-at/peerpulse/main/install.sh | sh -s -- --version vX.Y.Z`
 3. Run `~/.local/bin/peerpulse init` with the same flags as before, then restart the tunnel client and any listeners. Check `~/.local/bin/peerpulse --version` (on a root relay, `/usr/local/bin/peerpulse --version` too).
 
-## Unreleased
+## v0.6.3
 
-- Releases include `peerpulse-mcp.mcpb`, an MCP bundle with the binaries for macOS, Linux and Windows.
+2026-12-31.
+
+- Releases include `peerpulse-mcp.mcpb`, an MCP bundle with the binaries for macOS, Linux and Windows. A full handoff was tested in Claude Desktop on an Apple silicon Mac; the other systems were not tested inside an app.
 - `peerpulse mcp` accepts a leading `~` in `--config`, `--root` and `PEERPULSE_CONFIG`, for apps that start it without a shell, and says so when `--config` is a folder.
 - `examples/review-handoff.sh` runs a code review handoff on one machine, refusal and receipt included.
 - PeerPulse, including v0.6.2, is now available under the MIT License or the Apache License 2.0, at your option. v0.6.2 first shipped under Apache 2.0 only.

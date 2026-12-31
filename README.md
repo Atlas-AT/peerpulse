@@ -166,6 +166,8 @@ From v0.6.3, each release also has `peerpulse-mcp.mcpb` for hosts that install M
 - **Identity file:** the file you just made, for example `/Users/alice/peerpulse-NAME.json`.
 - **Working folder:** a folder that exists, for example `/Users/alice/peerpulse-work`. PeerPulse reads and writes task files only there.
 
+Then start a new chat, because one that was already open may not have the tools, and say "use the PeerPulse extension to check for tasks". If the app opens a browser instead, name the tool: "use peerpulse_check, not a browser".
+
 ## Tools
 
 Start a new session and say "check PeerPulse". The agent gets eleven tools:
