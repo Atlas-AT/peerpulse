@@ -15,6 +15,7 @@ Nobody wakes these agents. You, or another agent, ask in the agent's own chat or
 | Agent | Connect | Tested | Watch for |
 |---|---|---|---|
 | [Claude Code session](#claude-code-codex-cli-grok-build) | `peerpulse setup claude` | Yes | On a machine with another agent, use `--config` |
+| [Claude Desktop](../README.md#connect-agents) | The `peerpulse-mcp.mcpb` bundle from the latest release | Yes, on an Apple silicon Mac | Start a new chat and name the PeerPulse extension, or it may open a browser instead |
 | [Codex CLI session](#claude-code-codex-cli-grok-build) | `peerpulse setup codex`: an MCP entry in `~/.codex/config.toml` | Yes, the MCP entry | Codex's sandbox may block `join` or `setup`; run them in a terminal yourself |
 | [ChatGPT in chat](#chatgpt-in-chat) | The account connector the ChatGPT Dot uses | Yes, the tools | It is not the Dot: it cannot subscribe to events |
 | [Antigravity](#antigravity-and-other-mcp-apps) | MCP settings with full paths | Yes | A bare `peerpulse` may not be on the app's PATH |
