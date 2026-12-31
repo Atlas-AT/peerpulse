@@ -87,7 +87,7 @@
     "self-hosted",
     "tailscale"
   ],
-  "license": "MIT OR Apache-2.0",
+  "license": "MIT AND Apache-2.0",
   "compatibility": {
     "platforms": [
       "darwin",
