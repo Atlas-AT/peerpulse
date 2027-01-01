@@ -20,10 +20,6 @@ Rollback applies from the second public release on; v0.6.2 is the first.
 2. Install the release you are going back to, for example: `curl -fsSL https://raw.githubusercontent.com/atlas-at/peerpulse/main/install.sh | sh -s -- --version vX.Y.Z`
 3. Run `~/.local/bin/peerpulse init` with the same flags as before, then restart the tunnel client and any listeners. Check `~/.local/bin/peerpulse --version` (on a root relay, `/usr/local/bin/peerpulse --version` too).
 
-## Unreleased
-
-- PeerPulse is now licensed under the MIT License and the Apache License 2.0, and both apply. v0.6.2 and v0.6.3 were published with a choice between the two.
-
 ## v0.6.3
 
 2026-12-31.
